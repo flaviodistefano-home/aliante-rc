@@ -1,0 +1,29 @@
+name: Verifica Automatica Aliante RC
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs:
+  controllo-struttura-e-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il codice del repository
+        uses: actions/checkout@v4
+
+      - name: Verifica presenza documenti obbligatori
+        run: |
+          test -f GEMINI.md
+          test -f docs/hardware.md
+          test -f docs/requisiti.md
+          echo "Documentazione base verificata con successo!"
+
+      - name: Esegui test Ground Station (Go) se presenti
+        run: |
+          if [ -f "ground-station/go.mod" ]; then
+            cd ground-station && go test -v ./...
+          else
+            echo "Nessun modulo Go ancora presente, salto il test."
+          fi
