@@ -22,6 +22,19 @@ jobs:
           test -f specs/03_CASI_DI_TEST.md
           echo "Documentazione base verificata con successo!"
 
+      - name: Imposta ambiente Go
+        if: ${{ hashFiles('go-app/go.mod') != '' }}
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go-app/go.mod
+          cache-dependency-path: go-app/go.sum
+
+      - name: Installa dipendenze di sistema per Fyne (Linux)
+        if: ${{ hashFiles('go-app/go.mod') != '' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev
+
       - name: Esegui test App Go se presenti
         run: |
           if [ -f "go-app/go.mod" ]; then
