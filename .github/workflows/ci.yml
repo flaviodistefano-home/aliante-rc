@@ -18,12 +18,14 @@ jobs:
           test -f GEMINI.md
           test -f docs/hardware.md
           test -f docs/requisiti.md
+          test -f specs/02_REQUISITI.md
+          test -f specs/03_CASI_DI_TEST.md
           echo "Documentazione base verificata con successo!"
 
-      - name: Esegui test Ground Station (Go) se presenti
+      - name: Esegui test App Go se presenti
         run: |
-          if [ -f "ground-station/go.mod" ]; then
-            cd ground-station && go test -v ./...
+          if [ -f "go-app/go.mod" ]; then
+            cd go-app && go test -v ./...
           else
             echo "Nessun modulo Go ancora presente, salto il test."
           fi
